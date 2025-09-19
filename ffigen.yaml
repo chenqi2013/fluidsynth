@@ -1,0 +1,53 @@
+name: FluidSynthBindings
+description: |
+  FFI bindings for FluidSynth - A Software Synthesizer
+output: 'lib/src/fluidsynth_bindings.dart'
+headers:
+  entry-points:
+    - 'fluidsynth.h'
+  include-directives:
+    - 'fluidsynth.h'
+
+compiler-opts:
+  - '-I.'
+  - '-Ifluidsynth'
+
+# Include all functions that start with 'fluid_' or 'new_fluid_' or 'delete_fluid_'
+functions:
+  include:
+    - 'fluid_.*'
+    - 'new_fluid_.*'
+    - 'delete_fluid_.*'
+
+# Include all structs and typedefs
+structs:
+  include:
+    - '.*'
+
+typedefs:
+  include:
+    - 'fluid_.*'
+
+enums:
+  include:
+    - 'fluid_.*'
+    - 'FLUID_.*'
+
+exclude-all-by-name:
+  - '.*_priv.*'
+  - '.*_internal.*'
+
+# Comments configuration
+comments:
+  style: any
+  length: full
+
+preamble: |
+  // Generated FFI bindings for FluidSynth
+  // FluidSynth - A Software Synthesizer
+  // Copyright (C) 2003 Peter Hanappe and others.
+  // 
+  // This library is free software; you can redistribute it and/or
+  // modify it under the terms of the GNU Lesser General Public License
+  // as published by the Free Software Foundation; either version 2.1 of
+  // the License, or (at your option) any later version.

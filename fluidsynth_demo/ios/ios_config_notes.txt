@@ -1,0 +1,25 @@
+To complete the iOS configuration:
+
+1. Open the project in Xcode:
+   open ios/Runner.xcworkspace
+
+2. In Xcode, select the Runner target
+
+3. Go to "Build Phases" > "Link Binary With Libraries"
+
+4. Add the following:
+   - libfluidsynth_universal.a (drag from the ios folder)
+   - AudioToolbox.framework
+   - CoreAudio.framework  
+   - CoreFoundation.framework
+   - Foundation.framework
+
+5. Go to "Build Settings" > "Header Search Paths"
+
+6. Add: $(SRCROOT)/include
+
+7. Go to "Build Settings" > "Library Search Paths"
+
+8. Add: $(SRCROOT)
+
+That's it! The app should now be able to use FluidSynth.

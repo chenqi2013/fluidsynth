@@ -1,0 +1,6 @@
+#include "Generated.xcconfig"
+
+// FluidSynth configuration
+OTHER_LDFLAGS = $(inherited) -force_load $(SRCROOT)/libfluidsynth_universal.a -lc++
+LIBRARY_SEARCH_PATHS = $(inherited) $(SRCROOT)
+HEADER_SEARCH_PATHS = $(inherited) $(SRCROOT) $(SRCROOT)/fluidsynth
